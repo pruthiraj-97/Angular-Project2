@@ -8,9 +8,9 @@ import { UiInput } from '../ui-input/ui-input';
 import { UiCard } from '../ui-card/ui-card';
 
 @Component({
-    standalone: true,
-    selector: 'app-login',
-    template: `
+  standalone: true,
+  selector: 'app-login',
+  template: `
     <div class="auth-container">
       <app-ui-card class="auth-card">
         <h2 class="text-2xl font-bold mb-4 text-center">Login</h2>
@@ -45,60 +45,78 @@ import { UiCard } from '../ui-card/ui-card';
       </app-ui-card>
     </div>
   `,
-    imports: [CommonModule, ReactiveFormsModule, RouterLink, UiButton, UiCard],
-    styles: [`
+  imports: [CommonModule, ReactiveFormsModule, RouterLink, UiButton, UiCard],
+  styles: [`
     .auth-container { 
       display: flex; 
       justify-content: center; 
       align-items: center; 
       min-height: 80vh; 
-      background-color: #f3f4f6;
+      background-color: var(--neutral-50);
     }
     .auth-card {
       width: 100%;
       max-width: 400px;
-      padding: 2rem;
+      padding: var(--space-8) !important;
+      background: white;
+      border-radius: var(--radius-xl) !important; /* Force override if needed */
+      box-shadow: var(--shadow-xl) !important;
     }
     .form-control {
       display: flex;
       flex-direction: column;
-      gap: 0.5rem;
+      gap: var(--space-2);
+    }
+    .label {
+      font-weight: 600;
+      color: var(--neutral-700);
+      font-size: 0.9rem;
     }
     .input {
-      padding: 0.5rem;
-      border: 1px solid #d1d5db;
-      border-radius: 0.375rem;
+      padding: 0.75rem 1rem;
+      border: 1px solid var(--neutral-200);
+      border-radius: var(--radius-md);
+      background: var(--neutral-50);
+      transition: all var(--transition-fast);
+      font-size: 1rem;
+      font-family: inherit;
+    }
+    .input:focus {
+      outline: none;
+      border-color: var(--primary-500);
+      background: white;
+      box-shadow: 0 0 0 3px var(--primary-100);
     }
   `]
 })
 export class LoginComponent {
-    fb = inject(FormBuilder);
-    authService = inject(AuthService);
-    router = inject(Router);
+  fb = inject(FormBuilder);
+  authService = inject(AuthService);
+  router = inject(Router);
 
-    isLoading = signal(false);
-    errorMessage = signal('');
+  isLoading = signal(false);
+  errorMessage = signal('');
 
-    loginForm = this.fb.group({
-        email: ['', [Validators.required, Validators.email]],
-        password: ['', Validators.required]
-    });
+  loginForm = this.fb.group({
+    email: ['', [Validators.required, Validators.email]],
+    password: ['', Validators.required]
+  });
 
-    onSubmit() {
-        if (this.loginForm.valid) {
-            this.isLoading.set(true);
-            this.errorMessage.set('');
-            const { email, password } = this.loginForm.getRawValue();
+  onSubmit() {
+    if (this.loginForm.valid) {
+      this.isLoading.set(true);
+      this.errorMessage.set('');
+      const { email, password } = this.loginForm.getRawValue();
 
-            this.authService.login({ email: email!, password: password! }).subscribe({
-                next: () => {
-                    this.router.navigate(['/feed']);
-                },
-                error: (err) => {
-                    this.isLoading.set(false);
-                    this.errorMessage.set(err.error?.message || 'Login failed');
-                }
-            });
+      this.authService.login({ email: email!, password: password! }).subscribe({
+        next: () => {
+          this.router.navigate(['/feed']);
+        },
+        error: (err) => {
+          this.isLoading.set(false);
+          this.errorMessage.set(err.error?.message || 'Login failed');
         }
+      });
     }
+  }
 }

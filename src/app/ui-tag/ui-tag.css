@@ -2,21 +2,25 @@
   display: inline-flex;
   align-items: center;
   gap: 0.25rem;
-  background-color: #f3f4f6;
-  color: #374151;
+  background-color: var(--neutral-100);
+  color: var(--neutral-700);
   padding: 0.25rem 0.75rem;
-  border-radius: 9999px;
+  border-radius: var(--radius-full);
   font-size: 0.875rem;
   font-weight: 500;
   user-select: none;
+  transition: all var(--transition-fast);
+  border: 1px solid transparent;
 }
 
 .ui-tag.clickable {
-    cursor: pointer;
+  cursor: pointer;
 }
 
 .ui-tag.clickable:hover {
-    background-color: #e5e7eb;
+  background-color: var(--primary-50);
+  color: var(--primary-700);
+  border-color: var(--primary-200);
 }
 
 .remove-btn {
@@ -26,9 +30,12 @@
   font-size: 1.125rem;
   line-height: 1;
   padding: 0;
-  color: #6b7280;
-  margin-left: 2px;
+  color: var(--neutral-400);
+  margin-left: 4px;
+  display: flex;
+  align-items: center;
 }
+
 .remove-btn:hover {
-  color: #dc2626;
+  color: var(--error);
 }

@@ -1,44 +1,44 @@
 .ui-input-group {
   display: flex;
   flex-direction: column;
-  gap: 0.375rem;
-  margin-bottom: 1.25rem;
+  gap: var(--space-2);
+  margin-bottom: var(--space-6);
 }
 
 label {
   font-size: 0.9rem;
   font-weight: 600;
-  color: #374151;
+  color: var(--neutral-700);
   margin-left: 2px;
 }
 
 input,
 textarea {
   padding: 0.75rem 1rem;
-  border: 1px solid #e5e7eb;
-  border-radius: 10px;
+  border: 1px solid var(--neutral-200);
+  border-radius: var(--radius-md);
   font-size: 1rem;
-  background-color: #f9fafb;
-  transition: all 0.2s ease;
-  color: #1f2937;
+  background-color: var(--neutral-50);
+  transition: all var(--transition-fast);
+  color: var(--neutral-900);
   font-family: inherit;
 }
 
 input::placeholder,
 textarea::placeholder {
-  color: #9ca3af;
+  color: var(--neutral-400);
 }
 
 input:hover,
 textarea:hover {
-  border-color: #d1d5db;
+  border-color: var(--neutral-300);
   background-color: #fff;
 }
 
 input:focus,
 textarea:focus {
   outline: none;
-  border-color: #6366f1;
+  border-color: var(--primary-500);
   background-color: #fff;
-  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+  box-shadow: 0 0 0 3px var(--primary-100);
 }

@@ -1,13 +1,12 @@
 <div class="app-container">
   @if (authService.currentUser()) {
   <header class="app-header">
-    <div class="header-content flex justify-between items-center p-4 bg-white shadow-sm">
-      <div class="brand flex items-center">
-        <a routerLink="/feed"
-          class="text-xl font-bold no-underline text-gray-800 hover:text-blue-600 transition-colors">
+    <div class="header-content">
+      <div class="brand">
+        <a routerLink="/feed">
           😂 HashedIn Memes
         </a>
-        <span class="user-badge ml-4 text-sm text-gray-600 bg-gray-100 px-2 py-1 rounded-full">
+        <span class="user-badge ml-4">
           {{ authService.currentUser()?.name }}
           <span class="text-xs uppercase font-semibold text-gray-500">({{ authService.currentUser()?.role }})</span>
         </span>

@@ -1,73 +1,79 @@
 .composer-container {
-    max-width: 800px;
-    margin: 0 auto;
-    padding: 3rem 1.5rem;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: var(--space-12) var(--space-6);
 }
 
 .composer-card {
-    padding: 2.5rem !important;
+  padding: var(--space-8) !important;
+  /* Ensure ui-card base styles are applied in template or add here if missing */
+  background: white;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-xl);
 }
 
 h2 {
-    font-size: 1.875rem;
-    font-weight: 800;
-    color: #111827;
-    margin-bottom: 2rem;
-    padding-bottom: 1rem;
-    border-bottom: 2px solid #f3f4f6;
+  font-size: 1.875rem;
+  font-weight: 800;
+  color: var(--neutral-900);
+  margin-bottom: var(--space-8);
+  padding-bottom: var(--space-4);
+  border-bottom: 2px solid var(--neutral-100);
+  font-family: var(--font-display);
 }
 
 .form-control {
-    margin-bottom: 1.5rem;
+  margin-bottom: var(--space-6);
 }
 
 label {
-    display: block;
-    font-size: 0.95rem;
-    font-weight: 600;
-    color: #374151;
-    margin-bottom: 0.5rem;
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--neutral-700);
+  margin-bottom: var(--space-2);
 }
 
 .input,
 .textarea,
 .select {
-    width: 100%;
-    padding: 0.875rem 1rem;
-    border-radius: 12px;
-    border: 1px solid #e5e7eb;
-    background: #f9fafb;
-    font-size: 1rem;
-    transition: all 0.2s;
-    font-family: inherit;
+  width: 100%;
+  padding: 0.875rem 1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--neutral-200);
+  background: var(--neutral-50);
+  font-size: 1rem;
+  transition: all var(--transition-fast);
+  font-family: inherit;
+  color: var(--neutral-900);
 }
 
 .input:focus,
 .textarea:focus,
 .select:focus {
-    outline: none;
-    border-color: #8b5cf6;
-    background: white;
-    box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.1);
+  outline: none;
+  border-color: var(--primary-500);
+  background: white;
+  box-shadow: 0 0 0 4px var(--primary-100);
 }
 
 .tags-list {
-    min-height: 48px;
-    padding: 0.5rem;
-    border: 1px dashed #d1d5db;
-    border-radius: 8px;
-    background: #f9fafb;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    align-items: center;
+  min-height: 48px;
+  padding: var(--space-2);
+  border: 1px dashed var(--neutral-300);
+  border-radius: var(--radius-md);
+  background: var(--neutral-50);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
 }
 
 .actions {
-    margin-top: 2rem;
-    padding-top: 1.5rem;
-    border-top: 1px solid #f3f4f6;
-    display: flex;
-    justify-content: flex-end;
-    gap: 1rem;
+  margin-top: var(--space-8);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--neutral-100);
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-4);
 }

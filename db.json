@@ -55,6 +55,20 @@
       "password": "rahul",
       "name": "Rahul Sharma",
       "role": "user"
+    },
+    {
+      "id": 9,
+      "email": "manjot@gmail.com",
+      "password": "manjot",
+      "name": " Manjot",
+      "role": "user"
+    },
+    {
+      "id": 10,
+      "email": "chidananda@gmail.com",
+      "password": "chidananda",
+      "name": "chidananda",
+      "role": "user"
     }
   ],
   "posts": [
@@ -65,22 +79,10 @@
       "tags": [],
       "timestamp": 1770665048223,
       "likesCount": 2,
-      "deleted": true,
+      "deleted": false,
       "authorId": 8,
       "authorName": "Rahulsharma@gmail.com",
       "id": 1
-    },
-    {
-      "title": "test",
-      "body": "test",
-      "mood": "Funny",
-      "tags": [],
-      "timestamp": 1770665427745,
-      "likesCount": 0,
-      "deleted": false,
-      "authorId": 6,
-      "authorName": "pruthiraj@gmail.com",
-      "id": 2
     }
   ],
   "likes": [

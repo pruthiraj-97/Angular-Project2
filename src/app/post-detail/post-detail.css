@@ -1,110 +1,97 @@
 .detail-container {
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 3rem 1.5rem;
-    animation: slideUp 0.4s ease-out;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: var(--space-12) var(--space-6);
+  animation: slideUp var(--transition-normal);
 }
 
 @keyframes slideUp {
-    from {
-        opacity: 0;
-        transform: translateY(20px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .detail-header {
-    display: flex;
-    justify-content: space-between;
-    margin-bottom: 2rem;
-    align-items: flex-start;
-    padding-bottom: 1.5rem;
-    border-bottom: 1px solid #f3f4f6;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: var(--space-8);
+  align-items: flex-start;
+  padding-bottom: var(--space-6);
+  border-bottom: 1px solid var(--neutral-100);
 }
 
 .meta {
-    display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
 }
 
 .detail-card {
-    padding: 2.5rem !important;
-    border-top: 5px solid #6366f1;
-    /* Accent top border */
+  padding: var(--space-12) !important;
+  border-top: 5px solid var(--primary-500);
+  background: white;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-xl);
 }
 
 h2 {
-    margin: 0 0 1.5rem 0;
-    font-size: 2.25rem;
-    line-height: 1.2;
-    font-weight: 800;
-    color: #111827;
-    letter-spacing: -0.02em;
+  margin: 0 0 var(--space-6) 0;
+  font-size: 2.25rem;
+  line-height: 1.2;
+  font-weight: 800;
+  color: var(--neutral-900);
+  letter-spacing: -0.02em;
+  font-family: var(--font-display);
 }
 
 .content {
-    font-size: 1.15rem;
-    line-height: 1.8;
-    color: #374151;
-    margin-bottom: 2rem;
+  font-size: 1.15rem;
+  line-height: 1.8;
+  color: var(--neutral-700);
+  margin-bottom: var(--space-8);
 }
 
 /* Spoiler Styling */
 .spoiler {
-    background: #1f2937;
-    color: transparent;
-    border-radius: 6px;
-    padding: 0 4px;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    text-shadow: none;
-    background-image: repeating-linear-gradient(45deg,
-            #1f2937,
-            #1f2937 10px,
-            #374151 10px,
-            #374151 20px);
+  background: var(--neutral-800);
+  color: transparent;
+  border-radius: var(--radius-sm);
+  padding: 0 4px;
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  text-shadow: none;
+  background-image: repeating-linear-gradient(45deg,
+      var(--neutral-800),
+      var(--neutral-800) 10px,
+      var(--neutral-700) 10px,
+      var(--neutral-700) 20px);
 }
 
 .spoiler:hover {
-    filter: brightness(1.2);
+  filter: brightness(1.2);
 }
 
 .spoiler.revealed,
 span:not(.spoiler) {
-    background: transparent;
-    color: inherit;
-    background-image: none;
-    cursor: text;
+  background: transparent;
+  color: inherit;
+  background-image: none;
+  cursor: text;
 }
 
-/* Note: The HTML logic for class toggling needs to support this. check template.
-   Template has: [class.bg-gray-800]="!isSpoilerVisible" ... 
-   My css above defines .spoiler, but template might use utility classes. 
-   I should check if I can just rely on CSS classes or if I need to override utilities.
-   The template uses:
-   class="spoiler cursor-pointer bg-gray-200 px-1 rounded transition-colors"
-   [class.bg-gray-800]="!isSpoilerVisible(segment.index!)"
-   [class.text-white]="!isSpoilerVisible(segment.index!)"
-   
-   The template has strong utility classes. I should probably trust the utility classes 
-   OR override them with !important if I really want custom CSS logic.
-   I'll try to stick to what looks good or enhance via the .spoiler class in css 
-   which is present in the template.
-*/
-
 .tags {
-    margin-top: 2rem;
-    padding-top: 1.5rem;
-    border-top: 1px solid #f3f4f6;
+  margin-top: var(--space-8);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--neutral-100);
 }
 
 .footer-actions {
-    display: flex;
-    gap: 1.5rem;
-    margin-top: 1rem;
+  display: flex;
+  gap: var(--space-6);
+  margin-top: var(--space-4);
 }

@@ -41,6 +41,10 @@ export class PostService {
             });
         }
 
+        if (filters.authorId) {
+            params = params.set('authorId', filters.authorId);
+        }
+
         // Fetch posts
         const posts$ = this.http.get<Post[]>(`${this.apiUrl}/posts`, { params });
 
