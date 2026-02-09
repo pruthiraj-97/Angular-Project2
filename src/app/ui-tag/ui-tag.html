@@ -1,0 +1,6 @@
+<span class="ui-tag" [class.clickable]="clickable" (click)="onClick($event)">
+    {{ label }}
+    @if (removable) {
+    <button class="remove-btn" (click)="onRemove($event)" aria-label="Remove tag">×</button>
+    }
+</span>

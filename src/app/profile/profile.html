@@ -1,0 +1,61 @@
+<div class="profile-container">
+    <app-ui-card class="profile-header-card">
+        <div class="profile-header">
+            <div class="avatar">
+                {{ currentUser()?.name?.charAt(0) }}
+            </div>
+            <div class="user-info">
+                <h2>{{ currentUser()?.name }}</h2>
+                <p class="email">{{ currentUser()?.email }}</p>
+                <span class="role-badge">{{ currentUser()?.role }}</span>
+            </div>
+        </div>
+
+        <div class="stats-grid">
+            <a routerLink="/feed" [queryParams]="{authorId: currentUser()?.id}" class="stat-item">
+                <div class="stat-value">{{ posts().length }}</div>
+                <div class="stat-label">Posts</div>
+            </a>
+            <a routerLink="/feed" [queryParams]="{liked: true}" class="stat-item">
+                <div class="stat-icon">❤️</div>
+                <div class="stat-label">Liked</div>
+            </a>
+            <a routerLink="/feed" [queryParams]="{saved: true}" class="stat-item">
+                <div class="stat-icon">🔖</div>
+                <div class="stat-label">Saved</div>
+            </a>
+        </div>
+    </app-ui-card>
+
+    <div class="posts-section">
+        <h3>My Posts</h3>
+        @if (posts().length > 0) {
+        <div class="posts-grid">
+            @for (post of posts(); track post.id) {
+            <app-ui-card class="mini-post-card">
+                <div class="post-content">
+                    <h4 class="post-title">{{ post.title || 'Untitled Meme' }}</h4>
+                    <p class="post-snippet">{{ post.body | slice:0:120 }}{{ post.body.length > 120 ? '...' : '' }}</p>
+
+                    <div class="post-meta">
+                        <span class="date">{{ post.timestamp | date:'mediumDate' }}</span>
+                        <div class="interactions">
+                            <span>❤️ {{ post.likesCount || 0 }}</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="post-actions">
+                    <a [routerLink]="['/post', post.id]" class="view-btn">View</a>
+                </div>
+            </app-ui-card>
+            }
+        </div>
+        } @else {
+        <div class="empty-state">
+            <div class="empty-icon">📝</div>
+            <p>You haven't posted any memes yet.</p>
+            <a routerLink="/compose" class="create-link">Create your first meme!</a>
+        </div>
+        }
+    </div>
+</div>

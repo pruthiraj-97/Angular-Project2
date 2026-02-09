@@ -1,0 +1,12 @@
+.ui-card {
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05); /* Softer, spread out shadow */
+  border: 1px solid rgba(229, 231, 235, 0.5); /* Very subtle border */
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  overflow: hidden; /* Ensure content doesn't bleed */
+}
+
+.ui-card:hover {
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}

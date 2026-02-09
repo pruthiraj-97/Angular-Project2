@@ -1,0 +1,110 @@
+.detail-container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem;
+    animation: slideUp 0.4s ease-out;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.detail-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 2rem;
+    align-items: flex-start;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid #f3f4f6;
+}
+
+.meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.detail-card {
+    padding: 2.5rem !important;
+    border-top: 5px solid #6366f1;
+    /* Accent top border */
+}
+
+h2 {
+    margin: 0 0 1.5rem 0;
+    font-size: 2.25rem;
+    line-height: 1.2;
+    font-weight: 800;
+    color: #111827;
+    letter-spacing: -0.02em;
+}
+
+.content {
+    font-size: 1.15rem;
+    line-height: 1.8;
+    color: #374151;
+    margin-bottom: 2rem;
+}
+
+/* Spoiler Styling */
+.spoiler {
+    background: #1f2937;
+    color: transparent;
+    border-radius: 6px;
+    padding: 0 4px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-shadow: none;
+    background-image: repeating-linear-gradient(45deg,
+            #1f2937,
+            #1f2937 10px,
+            #374151 10px,
+            #374151 20px);
+}
+
+.spoiler:hover {
+    filter: brightness(1.2);
+}
+
+.spoiler.revealed,
+span:not(.spoiler) {
+    background: transparent;
+    color: inherit;
+    background-image: none;
+    cursor: text;
+}
+
+/* Note: The HTML logic for class toggling needs to support this. check template.
+   Template has: [class.bg-gray-800]="!isSpoilerVisible" ... 
+   My css above defines .spoiler, but template might use utility classes. 
+   I should check if I can just rely on CSS classes or if I need to override utilities.
+   The template uses:
+   class="spoiler cursor-pointer bg-gray-200 px-1 rounded transition-colors"
+   [class.bg-gray-800]="!isSpoilerVisible(segment.index!)"
+   [class.text-white]="!isSpoilerVisible(segment.index!)"
+   
+   The template has strong utility classes. I should probably trust the utility classes 
+   OR override them with !important if I really want custom CSS logic.
+   I'll try to stick to what looks good or enhance via the .spoiler class in css 
+   which is present in the template.
+*/
+
+.tags {
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #f3f4f6;
+}
+
+.footer-actions {
+    display: flex;
+    gap: 1.5rem;
+    margin-top: 1rem;
+}

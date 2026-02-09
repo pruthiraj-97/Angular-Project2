@@ -1,0 +1,92 @@
+.app-container {
+  min-height: 100vh;
+  /* Premium Mesh Gradient Background */
+  background-color: #f3f4f6;
+  background-image:
+    radial-gradient(at 0% 0%, hsla(253, 16%, 7%, 1) 0, transparent 50%),
+    radial-gradient(at 50% 0%, hsla(225, 39%, 30%, 1) 0, transparent 50%),
+    radial-gradient(at 100% 0%, hsla(339, 49%, 30%, 1) 0, transparent 50%);
+  background-size: 100% 100%;
+  background-attachment: fixed;
+  /* Parallax-ish */
+  font-family: 'Outfit', 'Inter', system-ui, -apple-system, sans-serif;
+  color: #1f2937;
+}
+
+/* Make sure content is readable on dark bg if using dark mode, 
+   but text is currently dark on light. Switched to light gradient above? 
+   No, the above gradient is dark! (hsl 253, 7%).
+   Wait, the user wants a "premium" feel. 
+   Let's stick to a light, clean, glassmorphism theme which is safer and popular.
+*/
+
+.app-container {
+  min-height: 100vh;
+  background: #f8fafc;
+  /* Light blue-grey base */
+  font-family: 'Outfit', 'Inter', system-ui, -apple-system, sans-serif;
+  color: #1f2937;
+  /* Subtle background pattern */
+  background-image: radial-gradient(#e2e8f0 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.app-header {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+  padding: 1rem 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  transition: all 0.3s ease;
+}
+
+/* When scrolled? Not implementing JS for that now, effectively just sticky */
+
+.header-content {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  user-select: none;
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: 1.8rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: -0.03em;
+  text-shadow: 0 2px 10px rgba(99, 102, 241, 0.2);
+}
+
+.user-badge {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #4b5563;
+  padding: 0.2rem 0.6rem;
+  background: #f1f5f9;
+  border-radius: 9999px;
+  margin-top: 0.1rem;
+  align-self: flex-start;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.main-content {
+  padding-top: 2rem;
+  padding-bottom: 6rem;
+}

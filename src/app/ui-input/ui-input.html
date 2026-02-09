@@ -1,0 +1,12 @@
+<div class="ui-input-group">
+    @if (label) {
+    <label>{{ label }}</label>
+    }
+
+    @if (type === 'textarea') {
+    <textarea [rows]="rows" [placeholder]="placeholder" [value]="value" (input)="onInput($event)"
+        (blur)="onTouch()"></textarea>
+    } @else {
+    <input [type]="type" [placeholder]="placeholder" [value]="value" (input)="onInput($event)" (blur)="onTouch()">
+    }
+</div>

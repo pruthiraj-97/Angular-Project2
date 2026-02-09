@@ -1,0 +1,108 @@
+<div class="feed-container">
+    <!-- Sidebar / Filter Panel -->
+    <aside class="filters">
+        <app-ui-card padding="1rem">
+            <h3>Filters</h3>
+
+            <div class="filter-group">
+                <app-ui-input placeholder="Search..." [ngModel]="search()" (ngModelChange)="updateFilter({q: $event})">
+                </app-ui-input>
+            </div>
+
+            <div class="filter-group">
+                <label>Team</label>
+                <select [ngModel]="team()" (ngModelChange)="updateFilter({team: $event})">
+                    <option value="">All Teams</option>
+                    @for (t of allTeams; track t) {
+                    <option [value]="t">{{ t }}</option>
+                    }
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label>Mood</label>
+                <select [ngModel]="mood()" (ngModelChange)="updateFilter({mood: $event})">
+                    <option value="">All Moods</option>
+                    @for (m of allMoods; track m) {
+                    <option [value]="m">{{ m }}</option>
+                    }
+                </select>
+            </div>
+
+            <div class="filter-group checkbox">
+                <label>
+                    <input type="checkbox" [ngModel]="savedOnly()" (ngModelChange)="updateFilter({saved: $event})">
+                    Saved Only
+                </label>
+            </div>
+
+            <div class="filter-group checkbox">
+                <label>
+                    <input type="checkbox" [ngModel]="likedOnly()" (ngModelChange)="updateFilter({liked: $event})">
+                    Liked Only
+                </label>
+            </div>
+
+            <div class="filter-group">
+                <label>Sort By</label>
+                <select [ngModel]="sort()" (ngModelChange)="updateFilter({sort: $event})">
+                    <option value="newest">Newest First</option>
+                    <option value="oldest">Oldest First</option>
+                </select>
+            </div>
+
+            <app-ui-button variant="secondary" (click)="resetFilters()" style="width: 100%; margin-top: 1rem;">
+                Reset
+            </app-ui-button>
+        </app-ui-card>
+    </aside>
+
+    <!-- Feed List -->
+    <main class="feed-list">
+        @if (posts()) {
+        @for (post of posts(); track post.id) {
+        <app-ui-card class="meme-card" (click)="onMemeClick(post.id)">
+            <div class="meme-header">
+                <div class="author-info">
+                    <span class="author">{{ post.authorName }}</span>
+                    <span class="team">@ {{ post.team }}</span>
+                </div>
+                <span class="time">{{ post.timestamp | date:'short' }}</span>
+            </div>
+
+            @if (post.title) {
+            <h4 class="meme-title">{{ post.title }}</h4>
+            }
+
+            <div class="meme-preview">
+                {{ post.body | slice:0:150 }}{{ post.body.length > 150 ? '...' : '' }}
+            </div>
+
+            <div class="meme-tags">
+                <app-ui-tag label="{{ post.mood }}" [clickable]="true"
+                    (click)="onMoodClick($event, post.mood)"></app-ui-tag>
+                @for (tag of post.tags; track tag) {
+                <app-ui-tag [label]="tag"></app-ui-tag>
+                }
+            </div>
+
+            <div class="meme-actions">
+                <app-ui-button variant="ghost" (click)="toggleLike($event, post)">
+                    {{ post.isLiked ? '❤️' : '🤍' }} {{ post.likesCount || 0 }}
+                </app-ui-button>
+                <app-ui-button variant="ghost" (click)="toggleBookmark($event, post)">
+                    {{ post.isBookmarked ? '🔖 Saved' : '🔖 Save' }}
+                </app-ui-button>
+            </div>
+        </app-ui-card>
+        } @empty {
+        <div class="empty-state">
+            <p>No memes found matching your filters. 😔</p>
+            <app-ui-button (click)="resetFilters()">Clear Filters</app-ui-button>
+        </div>
+        }
+        } @else {
+        <div class="loading text-center p-4">Loading posts...</div>
+        }
+    </main>
+</div>

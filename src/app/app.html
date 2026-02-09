@@ -1,0 +1,35 @@
+<div class="app-container">
+  @if (authService.currentUser()) {
+  <header class="app-header">
+    <div class="header-content flex justify-between items-center p-4 bg-white shadow-sm">
+      <div class="brand flex items-center">
+        <a routerLink="/feed"
+          class="text-xl font-bold no-underline text-gray-800 hover:text-blue-600 transition-colors">
+          😂 HashedIn Memes
+        </a>
+        <span class="user-badge ml-4 text-sm text-gray-600 bg-gray-100 px-2 py-1 rounded-full">
+          {{ authService.currentUser()?.name }}
+          <span class="text-xs uppercase font-semibold text-gray-500">({{ authService.currentUser()?.role }})</span>
+        </span>
+      </div>
+      <div class="header-actions flex gap-2">
+        <app-ui-button *ngIf="authService.currentUser()?.role !== 'admin'" variant="primary" routerLink="/compose">
+          + New Post
+        </app-ui-button>
+        <app-ui-button *ngIf="authService.currentUser()?.role !== 'admin'" variant="secondary" routerLink="/me">
+          👤 Profile
+        </app-ui-button>
+        <app-ui-button *ngIf="authService.currentUser()?.role === 'admin'" variant="secondary"
+          routerLink="/admin/deleted">
+          🗑️ Recycle Bin
+        </app-ui-button>
+        <app-ui-button variant="secondary" (click)="logout()">Logout</app-ui-button>
+      </div>
+    </div>
+  </header>
+  }
+
+  <main class="main-content p-4">
+    <router-outlet></router-outlet>
+  </main>
+</div>

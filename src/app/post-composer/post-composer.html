@@ -1,0 +1,62 @@
+<div class="composer-container p-4 max-w-2xl mx-auto">
+    <app-ui-card class="composer-card">
+        <h2 class="text-2xl font-bold mb-6 text-gray-800">{{ editId() ? 'Edit Post' : 'Create New Post' }}</h2>
+
+        <form [formGroup]="form" (ngSubmit)="onSubmit()" class="flex flex-col gap-6">
+
+            <div class="form-control flex flex-col gap-2">
+                <label class="font-bold text-gray-700">Title <span
+                        class="text-gray-400 font-normal">(Optional)</span></label>
+                <input type="text" formControlName="title"
+                    class="input border border-gray-300 p-2 rounded focus:ring-2 focus:ring-purple-500 focus:outline-none"
+                    placeholder="Give it a catchy title...">
+            </div>
+
+            <div class="form-control flex flex-col gap-2">
+                <label class="font-bold text-gray-700">Body <span class="text-red-500">*</span></label>
+                <textarea formControlName="body" rows="6"
+                    class="textarea border border-gray-300 p-2 rounded w-full focus:ring-2 focus:ring-purple-500 focus:outline-none"
+                    placeholder="Share your meme (text only)..."></textarea>
+                <div class="text-xs text-gray-500">
+                    Use ||text|| for spoilers. e.g. "It was ||Dumbledore|| all along!"
+                </div>
+            </div>
+
+            <div class="form-control flex flex-col gap-2">
+                <label class="font-bold text-gray-700">Mood</label>
+                <select formControlName="mood"
+                    class="select border border-gray-300 p-2 rounded w-full focus:ring-2 focus:ring-purple-500 focus:outline-none bg-white">
+                    <option value="" disabled>Select Mood</option>
+                    @for (m of availableMoods; track m) {
+                    <option [value]="m">{{ m }}</option>
+                    }
+                </select>
+            </div>
+
+            <div class="form-control flex flex-col gap-2">
+                <label class="font-bold text-gray-700">Tags</label>
+                <div class="flex gap-2">
+                    <input type="text" [value]="currentTag()" (input)="updateTagInput($event)"
+                        (keydown.enter)="addTag($event)"
+                        class="input border border-gray-300 p-2 rounded flex-1 focus:ring-2 focus:ring-purple-500 focus:outline-none"
+                        placeholder="Add tag and press Enter">
+                    <app-ui-button type="button" variant="secondary" (click)="addTag($event)">Add</app-ui-button>
+                </div>
+                <div class="tags-list flex flex-wrap gap-2 mt-2 min-h-[2rem]">
+                    @for (tag of form.get('tags')?.value || []; track tag) {
+                    <app-ui-tag [label]="tag" [removable]="true" (remove)="removeTag(tag)"></app-ui-tag>
+                    }
+                </div>
+            </div>
+
+            <div class="actions flex justify-end gap-3 mt-6 pt-4 border-t border-gray-100">
+                <app-ui-button type="button" variant="secondary" routerLink="/feed">Cancel</app-ui-button>
+                <app-ui-button type="submit" variant="primary"
+                    [disabled]="form.invalid || isSubmitting() || !form.get('body')?.value?.trim()">
+                    {{ isSubmitting() ? 'Saving...' : 'Save Post' }}
+                </app-ui-button>
+            </div>
+
+        </form>
+    </app-ui-card>
+</div>

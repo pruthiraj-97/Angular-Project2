@@ -1,0 +1,82 @@
+<div class="post-detail-container p-4 max-w-4xl mx-auto">
+    @if (post(); as p) {
+    <app-ui-card class="detail-card">
+        <div class="detail-header flex justify-between items-start border-b pb-4 mb-4">
+            <div class="meta">
+                <div class="font-bold text-lg">{{ p.authorName }}</div>
+                <div class="text-purple-600">@ {{ p.team }}</div>
+                <div class="text-sm text-gray-500">{{ p.timestamp | date:'medium' }}</div>
+            </div>
+            <div class="actions flex gap-2">
+                <app-ui-button variant="ghost" (click)="sharePost()">🔗 Share</app-ui-button>
+                @if (isOwnerOrAdmin()) {
+                <app-ui-button variant="ghost" (click)="editPost()">✏️ Edit</app-ui-button>
+                <app-ui-button variant="ghost" (click)="deletePost()" class="text-red-500">🗑️ Delete</app-ui-button>
+                }
+                @if (!isOwnerOrAdmin()) {
+                <app-ui-button variant="ghost" (click)="isFlagging.set(true)" class="text-yellow-600">🚩
+                    Report</app-ui-button>
+                }
+            </div>
+        </div>
+
+        @if (p.title) {
+        <h2 class="text-2xl font-bold mb-4">{{ p.title }}</h2>
+        }
+
+        <div class="content mb-6 leading-relaxed whitespace-pre-wrap text-lg">
+            @for (segment of parseSpoilers(p.body); track $index) {
+            @if (segment.type === 'text') {
+            <span>{{ segment.content }}</span>
+            } @else {
+            <span class="spoiler cursor-pointer bg-gray-200 px-1 rounded transition-colors"
+                [class.bg-gray-800]="!isSpoilerVisible(segment.index!)"
+                [class.text-white]="!isSpoilerVisible(segment.index!)" (click)="toggleSpoiler(segment.index!)">
+                {{ isSpoilerVisible(segment.index!) ? segment.content : '||spoiler||' }}
+            </span>
+            }
+            }
+        </div>
+
+        <div class="tags mb-6 flex flex-wrap gap-2">
+            <app-ui-tag label="{{ p.mood }}" [clickable]="true"></app-ui-tag>
+            @for (tag of p.tags; track tag) {
+            <app-ui-tag [label]="tag"></app-ui-tag>
+            }
+        </div>
+
+        <div class="footer-actions flex gap-4 pt-4 border-t">
+            <app-ui-button variant="ghost" (click)="toggleLike()">
+                {{ p.isLiked ? '❤️' : '🤍' }} {{ p.likesCount || 0 }} Like
+            </app-ui-button>
+            <app-ui-button variant="ghost" (click)="toggleBookmark()">
+                {{ p.isBookmarked ? '🔖 Saved' : '🔖 Save' }}
+            </app-ui-button>
+            <app-ui-button variant="ghost" (click)="toggleAllSpoilers()">
+                {{ allExpanded() ? 'Hide Spoilers' : 'Show All Spoilers' }}
+            </app-ui-button>
+        </div>
+    </app-ui-card>
+
+    <!-- Flag Modal Overlay -->
+    @if (isFlagging()) {
+    <div class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+        <app-ui-card class="bg-white p-6 max-w-md w-full">
+            <h3 class="text-xl font-bold mb-4">Report Post</h3>
+            <div class="mb-4">
+                <app-ui-input placeholder="Reason for reporting..." [ngModel]="flagReason()"
+                    (ngModelChange)="flagReason.set($event)"></app-ui-input>
+            </div>
+            <div class="flex gap-2 justify-end">
+                <app-ui-button variant="secondary" (click)="isFlagging.set(false)">Cancel</app-ui-button>
+                <app-ui-button variant="primary" (click)="submitFlag()"
+                    [disabled]="!flagReason()">Submit</app-ui-button>
+            </div>
+        </app-ui-card>
+    </div>
+    }
+
+    } @else {
+    <div class="loading text-center p-8">Loading post...</div>
+    }
+</div>

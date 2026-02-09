@@ -1,0 +1,7 @@
+<button 
+  [type]="type" 
+  [class]="'ui-btn ' + variant" 
+  [disabled]="disabled"
+  (click)="onClick($event)">
+  <ng-content></ng-content>
+</button>
